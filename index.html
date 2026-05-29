@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Param Khasgiwala — Electronics Engineer & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .badge-wip {
+    font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.15rem 0.5rem;
+    border: 1px solid var(--border); color: var(--muted);
+    vertical-align: middle; margin-left: 0.5rem;
+  }
+  .skill-category { margin-bottom: 3rem; }
+  .skill-category-title {
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--muted);
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chip {
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em;
+    padding: 0.45rem 1rem; border: 1px solid var(--border);
+    color: var(--dark); background: transparent;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .chip:hover { background: var(--dark); color: var(--white); border-color: var(--dark); }
+  .chip.wip { color: var(--muted); border-style: dashed; }
+  .chip.wip::after { content: '·wip'; font-size: 0.58rem; opacity: 0.6; }
+  .chip.strong { background: var(--dark); color: var(--white); border-color: var(--dark); }
+
+  .skills-grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+
+  .project-type-tag {
+    font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem;
+    background: var(--dark); color: var(--white);
+    margin-bottom: 0.75rem; display: inline-block;
+  }
+  .coming-soon-row {
+    padding: 2rem 0; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .coming-soon-row .project-num { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--border); }
+  .coming-soon-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--border); font-style: italic; }
+
+  .about-degree-block {
+    margin-top: 2.5rem; padding: 2rem;
+    border: 1px solid var(--border); background: var(--off);
+  }
+  .about-degree-block .degree-title { font-size: 1.1rem; font-weight: 400; margin-bottom: 0.25rem; }
+  .about-degree-block .degree-sub { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+  .about-degree-block .degree-year {
+    display: inline-block; margin-top: 1rem;
+    font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.14em;
+    color: var(--dark); border: 1px solid var(--dark); padding: 0.2rem 0.6rem;
+  }
+
+  .service-tag-line {
+    font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 1.5rem; display: block;
+  }
+  @media (max-width: 720px) {
+    .skills-grid-2col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="nav-logo" data-page="home">param.k</a>
+  <ul class="nav-links">
+    <li><a href="#" data-page="home" class="active">Home</a></li>
+    <li><a href="#" data-page="about">About</a></li>
+    <li><a href="#" data-page="projects">Projects</a></li>
+    <li><a href="#" data-page="skills">Skills</a></li>
+    <li><a href="#" data-page="services">Services</a></li>
+    <li><a href="#" data-page="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-main">
+      <span class="eyebrow fade-in">Electronics Engineer · VLSI Design & Technology · 3rd Year</span>
+      <h1 class="hero-name fade-in">Hardware.<br><em>Software.</em><br>Everything in between.</h1>
+      <p class="hero-tagline fade-in">Circuits · Code · Craft</p>
+      <p class="hero-desc fade-in">I design PCBs, build bots, write firmware, and ship software. From VLSI layouts to Flutter apps — I work across the full spectrum of engineering.</p>
+      <div class="hero-cta fade-in">
+        <a href="#" class="btn btn-fill" data-page="projects">View Projects →</a>
+        <a href="#" class="btn" data-page="contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-bottom fade-in">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5+</span>
+        <span class="hero-stat-label">Projects Built</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">3rd</span>
+        <span class="hero-stat-label">Year · E&amp;TC</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">2+</span>
+        <span class="hero-stat-label">Domains Covered</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">∞</span>
+        <span class="hero-stat-label">More Lined Up</span>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; max-width: 200px; text-align: right; line-height: 1.7;">
+        Mumbai, India.<br>Open to internships &amp; collaborations.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="page" id="page-about">
+  <div class="section container">
+    <div class="about-grid">
+      <div class="about-photo fade-in">[ Your Photo ]</div>
+      <div class="about-text">
+        <span class="eyebrow fade-in">About Me</span>
+        <h2 class="fade-in">Engineer.<br><em>Builder.</em><br>Learner.</h2>
+
+        <p class="lead fade-in" style="margin-top: 2rem;">I'm a third-year Electronics Engineering student specialising in VLSI Design &amp; Technology — but I don't stop at hardware.</p>
+        <p class="fade-in">My projects span autonomous bots, PCB design, embedded systems, agricultural tech, and mobile apps. I enjoy the challenge of making things work end-to-end — from the schematic to the screen.</p>
+        <p class="fade-in">I'm comfortable in KiCad laying out a PCB, in MATLAB running simulations, and in VS Code building a web interface. I believe the best engineers understand the full stack — silicon to software.</p>
+        <p class="fade-in">Currently expanding into Rapid Harness and deepening my backend skills. Always building, always learning.</p>
+
+        <div class="about-degree-block fade-in">
+          <div class="degree-title">B.E. Electronics &amp; Telecommunication Engineering</div>
+          <div class="degree-sub">Specialisation · VLSI Design &amp; Technology</div>
+          <div class="degree-sub" style="margin-top: 0.3rem;">Mumbai, India</div>
+          <span class="degree-year">3rd Year · 2022 – 2026</span>
+        </div>
+
+        <div class="about-values" style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2.5rem;">
+          <span class="eyebrow">What drives me</span>
+          <div class="values-grid">
+            <div class="value-item fade-in">
+              <span class="value-num">01</span>
+              <div class="value-title">Hardware + Software</div>
+              <p class="value-desc">I don't pick a side. The best products live at the intersection of circuits and code.</p>
+            </div>
+            <div class="value-item fade-in">
+              <span class="value-num">02</span>
+              <div class="value-title">Build to Learn</div>
+              <p class="value-desc">Every project is a chance to learn something new. A broken circuit teaches more than a textbook.</p>
+            </div>
+            <div class="value-item fade-in">
+              <span class="value-num">03</span>
+              <div class="value-title">Real-World Impact</div>
+              <p class="value-desc">From Smart Krishi for farmers to child safety trackers — I build things that solve real problems.</p>
+            </div>
+            <div class="value-item fade-in">
+              <span class="value-num">04</span>
+              <div class="value-title">Always Iterating</div>
+              <p class="value-desc">Nothing is ever truly finished. There's always a faster algorithm, a cleaner trace, a better UX.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.5rem;" class="fade-in">
+          <a href="#" class="btn" data-page="contact">Open to Internships &amp; Collabs →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROJECTS ═══ -->
+<div class="page" id="page-projects">
+  <div class="section container">
+    <div class="projects-intro">
+      <span class="eyebrow fade-in">Selected Projects</span>
+      <h2 class="fade-in">Things I've<br><em>designed &amp; built.</em></h2>
+      <p class="fade-in" style="margin-top: 1.5rem;">A mix of hardware, firmware, embedded systems, and software — each project taught me something that a classroom couldn't.</p>
+    </div>
+
+    <div class="project-list">
+
+      <a href="#" class="project-item fade-in" onclick="return false;">
+        <div class="project-num">001</div>
+        <div class="project-content">
+          <span class="project-type-tag">Robotics · Embedded</span>
+          <h3>Maze Solver Bot</h3>
+          <p>An autonomous robot that navigates and solves a maze using flood-fill algorithm. Equipped with IR sensors for wall detection, driven by a microcontroller with real-time pathfinding logic.</p>
+          <div class="project-tags">
+            <span class="ptag">C / Embedded C</span>
+            <span class="ptag">IR Sensors</span>
+            <span class="ptag">Microcontroller</span>
+            <span class="ptag">Flood-Fill Algorithm</span>
+            <span class="ptag">PCB Design</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a href="#" class="project-item fade-in" onclick="return false;">
+        <div class="project-num">002</div>
+        <div class="project-content">
+          <span class="project-type-tag">Robotics · Embedded</span>
+          <h3>Line Follower Bot</h3>
+          <p>A line-following robot with PID control for smooth, accurate tracking. Designed the PCB in KiCad, simulated the circuit in Proteus, and tuned the PID constants for different surface conditions.</p>
+          <div class="project-tags">
+            <span class="ptag">KiCad</span>
+            <span class="ptag">Proteus</span>
+            <span class="ptag">PID Control</span>
+            <span class="ptag">PCB Design</span>
+            <span class="ptag">Embedded C</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a href="#" class="project-item fade-in" onclick="return false;">
+        <div class="project-num">003</div>
+        <div class="project-content">
+          <span class="project-type-tag">Web · AgriTech</span>
+          <h3>Smart Krishi Sahayak</h3>
+          <p>A smart agriculture assistance website helping farmers with crop recommendations, weather insights, and soil data. Built to bridge the gap between technology and grassroots farming communities.</p>
+          <div class="project-tags">
+            <span class="ptag">HTML / CSS / JS</span>
+            <span class="ptag">Frontend</span>
+            <span class="ptag">AgriTech</span>
+            <span class="ptag">API Integration</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a href="#" class="project-item fade-in" onclick="return false;">
+        <div class="project-num">004</div>
+        <div class="project-content">
+          <span class="project-type-tag">Embedded · Automotive</span>
+          <h3>EV Car Dashboard</h3>
+          <p>A digital dashboard interface for an electric vehicle displaying speed, battery percentage, range estimation, and motor temperature in real time. Designed for clarity and low-latency updates.</p>
+          <div class="project-tags">
+            <span class="ptag">Embedded C</span>
+            <span class="ptag">Display Drivers</span>
+            <span class="ptag">CAN / UART</span>
+            <span class="ptag">PCB Layout</span>
+            <span class="ptag">Flutter (UI)</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a href="#" class="project-item fade-in" onclick="return false;">
+        <div class="project-num">005</div>
+        <div class="project-content">
+          <span class="project-type-tag">Mobile · IoT · Safety</span>
+          <h3>Child Tracker</h3>
+          <p>A real-time child location tracking system with a Flutter mobile app and GPS module. Sends alerts when the child moves outside a defined geofence, giving parents peace of mind.</p>
+          <div class="project-tags">
+            <span class="ptag">Flutter</span>
+            <span class="ptag">GPS Module</span>
+            <span class="ptag">IoT</span>
+            <span class="ptag">Geofencing</span>
+            <span class="ptag">Firebase</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <div class="coming-soon-row fade-in">
+        <div class="project-num">006+</div>
+        <div>
+          <div class="coming-soon-label">More projects in progress — check back soon.</div>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--border); margin-top: 0.3rem;">Rapid Harness · VLSI Layouts · Backend Systems · and more.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SKILLS ═══ -->
+<div class="page" id="page-skills">
+  <div class="section container">
+    <div class="projects-intro">
+      <span class="eyebrow fade-in">Skills & Tools</span>
+      <h2 class="fade-in">My toolkit,<br><em>honestly listed.</em></h2>
+      <p class="fade-in" style="margin-top: 1.5rem;">What I'm confident in, what I'm actively learning, and what's coming up next. No fluff — just the real picture.</p>
+    </div>
+
+    <div class="skills-grid-2col">
+      <div>
+        <div class="skill-category fade-in">
+          <div class="skill-category-title">Hardware & EDA</div>
+          <div class="skill-chips">
+            <span class="chip strong">KiCad</span>
+            <span class="chip strong">PCB Design</span>
+            <span class="chip strong">Proteus</span>
+            <span class="chip">Circuit Design</span>
+            <span class="chip">Schematic Capture</span>
+            <span class="chip wip">Rapid Harness</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-title">Embedded & Firmware</div>
+          <div class="skill-chips">
+            <span class="chip strong">Embedded C</span>
+            <span class="chip strong">Microcontrollers</span>
+            <span class="chip">UART / SPI / I2C</span>
+            <span class="chip">Sensor Integration</span>
+            <span class="chip">PID Control</span>
+            <span class="chip">RTOS Basics</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-title">Simulation & Analysis</div>
+          <div class="skill-chips">
+            <span class="chip strong">MATLAB</span>
+            <span class="chip">Simulink</span>
+            <span class="chip">Signal Processing</span>
+            <span class="chip">Circuit Simulation</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-category fade-in">
+          <div class="skill-category-title">Software & Web</div>
+          <div class="skill-chips">
+            <span class="chip strong">HTML / CSS / JS</span>
+            <span class="chip strong">Frontend Development</span>
+            <span class="chip wip">Backend Development</span>
+            <span class="chip">Responsive Design</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-title">Mobile</div>
+          <div class="skill-chips">
+            <span class="chip strong">Flutter</span>
+            <span class="chip">Dart</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">GPS & IoT Integration</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-in">
+          <div class="skill-category-title">Domain Knowledge</div>
+          <div class="skill-chips">
+            <span class="chip strong">VLSI Design</span>
+            <span class="chip">Digital Electronics</span>
+            <span class="chip">Robotics</span>
+            <span class="chip">IoT Systems</span>
+            <span class="chip">AgriTech</span>
+            <span class="chip">Automotive (EV)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; border: 1px solid var(--border); background: var(--off); max-width: 600px;" class="fade-in">
+      <span class="eyebrow" style="margin-bottom: 0.5rem;">Currently Learning</span>
+      <p style="font-size: 0.95rem; margin-top: 0.5rem;">Rapid Harness (wiring harness design) · Backend web development · Advanced VLSI layouts · and whatever the next project demands.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<div class="page" id="page-services">
+  <div class="section container">
+    <div class="services-header">
+      <span class="eyebrow fade-in">What I Can Do For You</span>
+      <h2 class="fade-in">Services from<br><em>silicon to screen.</em></h2>
+      <p class="fade-in" style="margin-top: 1.5rem;">I'm open to project collaborations, academic partnerships, and internship opportunities. Here's where I can contribute right now.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-icon">[01]</span>
+        <span class="service-tag-line">Hardware Design</span>
+        <h3>PCB & Circuit Design</h3>
+        <p>End-to-end PCB design from schematic capture to layout, DRC checks, and Gerber export. I work in KiCad and simulate in Proteus before fabrication.</p>
+        <ul class="service-list">
+          <li>Schematic design in KiCad</li>
+          <li>PCB layout & routing</li>
+          <li>Circuit simulation in Proteus</li>
+          <li>Gerber file preparation</li>
+          <li>Component selection</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-in">
+        <span class="service-icon">[02]</span>
+        <span class="service-tag-line">Robotics & Embedded</span>
+        <h3>Bot Design & Firmware</h3>
+        <p>Design and build autonomous robots — from maze solvers to line followers. I handle the hardware, firmware, and control logic end-to-end.</p>
+        <ul class="service-list">
+          <li>Autonomous navigation systems</li>
+          <li>Sensor integration & tuning</li>
+          <li>PID & algorithm implementation</li>
+          <li>Microcontroller programming</li>
+          <li>Prototyping & testing</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-in">
+        <span class="service-icon">[03]</span>
+        <span class="service-tag-line">Software & Mobile</span>
+        <h3>Frontend & Flutter Apps</h3>
+        <p>Build responsive websites and cross-platform mobile applications. From agricultural portals to IoT dashboards — I connect hardware data to usable interfaces.</p>
+        <ul class="service-list">
+          <li>Responsive web frontends</li>
+          <li>Flutter mobile apps</li>
+          <li>IoT & GPS integrations</li>
+          <li>Real-time data display</li>
+          <li>Firebase backend</li>
+        </ul>
+      </div>
+
+      <div class="service-card fade-in">
+        <span class="service-icon">[04]</span>
+        <span class="service-tag-line">Analysis & Simulation</span>
+        <h3>MATLAB & Signal Work</h3>
+        <p>MATLAB-based simulation, signal processing, and system modelling. Useful for academic projects, research tasks, and verifying hardware behaviour before physical testing.</p>
+        <ul class="service-list">
+          <li>MATLAB scripting & toolboxes</li>
+          <li>Simulink modelling</li>
+          <li>Signal analysis</li>
+          <li>Algorithm prototyping</li>
+          <li>Report-ready visualisations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-cta fade-in">
+      <h2>Want to collaborate?</h2>
+      <p>Whether it's a college project, startup prototype, or research work — let's talk. I'm actively looking for meaningful projects to work on.</p>
+      <a href="#" class="btn btn-fill" data-page="contact">Start a Conversation →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <div class="section container">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <span class="eyebrow fade-in">Get In Touch</span>
+        <h2 class="fade-in">Open to<br><em>what's next.</em></h2>
+        <p class="fade-in" style="margin-top: 1.5rem;">Internships, project collaborations, hackathons, freelance work — if it's interesting and I can learn something, I'm in. Reach out.</p>
+        <ul class="contact-list">
+          <li class="fade-in">
+            <span class="cl-label">Email</span>
+            <span class="cl-val"><a href="mailto:paramkhasgiwala@gmail.com">paramkhasgiwala@gmail.com</a></span>
+          </li>
+          <li class="fade-in">
+            <span class="cl-label">Location</span>
+            <span class="cl-val">Mumbai, India</span>
+          </li>
+          <li class="fade-in">
+            <span class="cl-label">GitHub</span>
+            <span class="cl-val"><a href="https://github.com/Param3176">@Param3176</a></span>
+          </li>
+          <li class="fade-in">
+            <span class="cl-label">LinkedIn</span>
+            <span class="cl-val"><a href="https://linkedin.com/in/paramkhasgiwala">/in/paramkhasgiwala</a></span>
+          </li>
+          <li class="fade-in">
+            <span class="cl-label">Status</span>
+            <span class="cl-val" style="color: #2d6a2d;">Available for internships</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <form class="contact-form fade-in" onsubmit="handleContactSubmit(event)">
+          <div class="form-row">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input type="text" id="c-name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-type">I'm reaching out about</label>
+            <select id="c-type">
+              <option>Internship Opportunity</option>
+              <option>Project Collaboration</option>
+              <option>Hackathon / Competition</option>
+              <option>PCB / Hardware Work</option>
+              <option>Web / App Development</option>
+              <option>Academic / Research</option>
+              <option>Just saying hi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" placeholder="Tell me about the project, opportunity, or idea. I read everything." required></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-fill" id="contact-btn">Send Message →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2025 Param Khasgiwala · Electronics Engineer</p>
+  <div class="footer-links">
+    <a href="#" data-page="home">Home</a>
+    <a href="#" data-page="about">About</a>
+    <a href="#" data-page="projects">Projects</a>
+    <a href="#" data-page="skills">Skills</a>
+    <a href="#" data-page="contact">Contact</a>
+  </div>
+  <p>VLSI · PCB · Code</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .project-item, .service-card, .chip').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+  });
+
+  const pageTitles = {
+    home:     'Param Khasgiwala — Electronics Engineer',
+    about:    'About — Param Khasgiwala',
+    projects: 'Projects — Param Khasgiwala',
+    skills:   'Skills — Param Khasgiwala',
+    services: 'Services — Param Khasgiwala',
+    contact:  'Contact — Param Khasgiwala',
+  };
+
+  function navigate(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const target = document.getElementById('page-' + pageId);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo(0, 0);
+      target.querySelectorAll('.fade-in').forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+    document.querySelectorAll('[data-page="' + pageId + '"]').forEach(a => a.classList.add('active'));
+    if (pageTitles[pageId]) document.title = pageTitles[pageId];
+  }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-page]');
+    if (el) { e.preventDefault(); navigate(el.dataset.page); }
+  });
+
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('contact-btn');
+    btn.textContent = 'Sent ✓';
+    btn.style.background = '#2d5a27';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+</script>
+</body>
+</html>
